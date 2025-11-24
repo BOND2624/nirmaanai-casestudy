@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Self-Introduction Rubric Scorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="container">
+    <header>
+      <h1>Self-Introduction Rubric Scorer</h1>
+      <p>Paste a transcript, optionally add duration (seconds), and click Score.</p>
+    </header>
+
+    <section class="input-panel">
+      <label for="transcript">Transcript</label>
+      <textarea id="transcript" rows="12" placeholder="Paste transcript..."></textarea>
+
+      <div class="meta">
+        <label for="duration">Duration (seconds, optional)</label>
+        <input type="number" id="duration" min="1" placeholder="e.g., 52" />
+      </div>
+
+      <button id="score-btn">Score transcript</button>
+      <p id="status" class="status"></p>
+    </section>
+
+    <section id="results" class="results hidden">
+      <div class="summary">
+        <h2>Overall</h2>
+        <p><strong>Score:</strong> <span id="overall-score"></span></p>
+        <p><strong>Words:</strong> <span id="word-count"></span></p>
+        <p><strong>Sentences:</strong> <span id="sentence-count"></span></p>
+        <p><strong>Estimated WPM:</strong> <span id="wpm"></span></p>
+      </div>
+      <div class="criteria" id="criteria-list"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
+

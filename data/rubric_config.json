@@ -1,0 +1,176 @@
+{
+  "metadata": {
+    "topic": "Self introduction",
+    "description": "Rubric distilled from the provided Excel for evaluating self-introduction transcripts."
+  },
+  "filler_words": [
+    "um",
+    "uh",
+    "like",
+    "you know",
+    "so",
+    "actually",
+    "basically",
+    "right",
+    "i mean",
+    "well",
+    "kinda",
+    "sort of",
+    "okay",
+    "hmm",
+    "ah"
+  ],
+  "sentiment_thresholds": [
+    { "min": 0.9, "score": 15 },
+    { "min": 0.7, "score": 12 },
+    { "min": 0.5, "score": 9 },
+    { "min": 0.3, "score": 6 },
+    { "min": 0.0, "score": 3 }
+  ],
+  "speech_rate_thresholds": [
+    { "label": "too_fast", "min": 161, "score": 2 },
+    { "label": "fast", "min": 141, "score": 6 },
+    { "label": "ideal", "min": 111, "score": 10 },
+    { "label": "slow", "min": 81, "score": 6 },
+    { "label": "too_slow", "min": 0, "score": 2 }
+  ],
+  "grammar_thresholds": [
+    { "min": 0.9, "score": 10 },
+    { "min": 0.7, "score": 8 },
+    { "min": 0.5, "score": 6 },
+    { "min": 0.3, "score": 4 },
+    { "min": 0.0, "score": 2 }
+  ],
+  "vocab_thresholds": [
+    { "min": 0.9, "score": 10 },
+    { "min": 0.7, "score": 8 },
+    { "min": 0.5, "score": 6 },
+    { "min": 0.3, "score": 4 },
+    { "min": 0.0, "score": 2 }
+  ],
+  "filler_thresholds": [
+    { "max": 3, "score": 15 },
+    { "max": 6, "score": 12 },
+    { "max": 9, "score": 9 },
+    { "max": 12, "score": 6 },
+    { "max": 1000, "score": 3 }
+  ],
+  "salutation_levels": [
+    {
+      "label": "excellent",
+      "phrases": [
+        "excited to introduce",
+        "feeling great",
+        "thrilled to introduce"
+      ],
+      "score": 5
+    },
+    {
+      "label": "good",
+      "phrases": [
+        "good morning",
+        "good afternoon",
+        "good evening",
+        "good day",
+        "hello everyone"
+      ],
+      "score": 4
+    },
+    {
+      "label": "normal",
+      "phrases": [
+        "hi",
+        "hello"
+      ],
+      "score": 2
+    }
+  ],
+  "keyword_buckets": {
+    "must_have": {
+      "weight": 20,
+      "items": [
+        { "id": "name", "score": 4, "keywords": ["my name is", "i am", "this is"] },
+        { "id": "age", "score": 4, "keywords": ["year old", "years old", "age"] },
+        { "id": "school_class", "score": 4, "keywords": ["class", "grade", "school"] },
+        { "id": "family", "score": 4, "keywords": ["family", "mother", "father", "parents", "brother", "sister"] },
+        { "id": "hobbies", "score": 4, "keywords": ["hobby", "hobbies", "enjoy", "love to", "like to", "my interest"] }
+      ]
+    },
+    "good_to_have": {
+      "weight": 10,
+      "items": [
+        { "id": "about_family", "score": 2, "keywords": ["kind hearted", "supportive", "loving family"] },
+        { "id": "origin", "score": 2, "keywords": ["i am from", "we are from", "parents are from"] },
+        { "id": "ambition", "score": 2, "keywords": ["goal", "dream", "ambition", "aspire"] },
+        { "id": "unique_fact", "score": 2, "keywords": ["fun fact", "unique", "people don't know", "interesting thing"] },
+        { "id": "strengths", "score": 2, "keywords": ["strength", "achievement", "proud of"] }
+      ]
+    }
+  },
+  "criteria": [
+    {
+      "id": "content_salutation",
+      "group": "Content & Structure",
+      "metric": "Salutation Level",
+      "weight": 5,
+      "description": "Evaluates the warmth/quality of opening greeting."
+    },
+    {
+      "id": "content_keywords_must",
+      "group": "Content & Structure",
+      "metric": "Must-have Keywords",
+      "weight": 20,
+      "description": "Checks presence of required details (name, age, class, family, hobbies)."
+    },
+    {
+      "id": "content_keywords_optional",
+      "group": "Content & Structure",
+      "metric": "Additional Details",
+      "weight": 10,
+      "description": "Checks optional but valued details (origin, ambitions, unique points, strengths)."
+    },
+    {
+      "id": "content_flow",
+      "group": "Content & Structure",
+      "metric": "Narrative Flow",
+      "weight": 5,
+      "description": "Ensures logical order from salutation to closing."
+    },
+    {
+      "id": "speech_rate",
+      "group": "Speech Rate",
+      "metric": "Words per minute",
+      "weight": 10,
+      "description": "Scores based on transcript delivery speed."
+    },
+    {
+      "id": "grammar",
+      "group": "Language & Grammar",
+      "metric": "Grammar Quality",
+      "weight": 10,
+      "description": "Uses LanguageTool errors per 100 words to compute score."
+    },
+    {
+      "id": "vocabulary",
+      "group": "Language & Grammar",
+      "metric": "Vocabulary Richness",
+      "weight": 10,
+      "description": "Type-token ratio of transcript."
+    },
+    {
+      "id": "clarity",
+      "group": "Clarity",
+      "metric": "Filler Word Rate",
+      "weight": 15,
+      "description": "Penalizes excessive filler words."
+    },
+    {
+      "id": "engagement",
+      "group": "Engagement",
+      "metric": "Sentiment / Positivity",
+      "weight": 15,
+      "description": "Positive sentiment suggests engagement."
+    }
+  ]
+}
+
